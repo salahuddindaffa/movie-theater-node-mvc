@@ -76,6 +76,10 @@ class Ticket {
         this.#seatNumber = value
     }
 
+    toJSON(){
+        return
+    }
+
     static createTicket (theaterName,type,movie,seatNumber){
         if(type === "Regular"){
             return new Reguler (theaterName,movie,seatNumber)

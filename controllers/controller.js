@@ -6,11 +6,14 @@ const View = require('../views/view')
 class Controller {
   // PART 1
   static help(){
+    View.showCommandList()
+  }
+  static async theaterList(){
+
+    // const theaters = await 
 
   }
-  static theaterList(){
-
-  }
+  
   static customerList(){
 
   }

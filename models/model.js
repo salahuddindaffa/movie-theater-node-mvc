@@ -17,7 +17,14 @@ class Model {
   static async readCustomer(){
     let customers = await fs.promises.readFile("./data/customers.json", "utf8")
     customers = JSON.parse(customers)
-    customers = Customer.createBulkCustomer(customers)
+    customers = customers.map(customer =>{
+      return new Customer.createCustomer(
+        customer.id,
+        customer.name,
+        customer.gender,
+        customer.ticket
+      )
+    })
     return customers
 
   }

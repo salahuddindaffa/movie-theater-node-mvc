@@ -1,4 +1,6 @@
-const { theaterList, customerList } = require("../controllers/controller");
+// const { theaterList, customerList } = require("../controllers/controller");
+
+// const { checkSeat } = require("../models/model");
 
 class View {
   static showCommandList(){
@@ -12,15 +14,41 @@ class View {
 
   }
   static showTheaterList(theaters){
-    console.table(theaters);
+    const result = theaters.map(theater =>{
+      return{
+        "Theater ID": theater.id,
+        "Theater Name": theater.name,
+        "Movie": theater.movie
+      }
+    })
+    console.table(result);
   }
-  static showCustomerList(customers){}
+  static showCustomerList(customers){
+    const result = customers.map(customer=>{
+      return {
+        "ID":customer.id,
+        "Name":customer.name,
+        "Gender":customer.gender,
+        "Theater Name":customer.ticket.theaterName
+      }
+    }
+    )
+    console.table(result);
+  }
 
-  static showChseckSeats(){}
+  static showCheckSeats(theater){
+    console.log("masuk view");
+    console.log(theater);
+  }
 
-  static showBuyTicket(){}
+  static showBuyTicket(customer){
+    console.log(`Success buy ticket for seat ${customer.ticket.seatNumber} for ${customer.ticket.theaterName} to watch ${customer.ticket.movie}`);
+  }
 
-  static showTicketInfo(){}
+  static showTicketInfo(customer){
+
+    console.log(`This ${customer.ticket.type} ticket are booked for ${customer.name} to watch ${customer.ticket.movie} with seat number ${customer.ticket.seatNumber}`);
+  }
 
   // Tambahkan sendiri method yang kamu butuhkan
 }

@@ -46,30 +46,23 @@ class Customer{
     }
 
     static createCustomer(id,name,gender,ticket){
-        // return new Customer(id,name,gender,ticket)
-        customers = customer.map(customer =>{
-            return new Customer(
-                ticket.theaterName,
-                ticket.type,
-                ticket.movie,
-                ticket.seatNumber
-            )
-        })
+        return new Customer(id,name,gender,ticket)
+        //
     }
-    static createBulkCustomer(customers){
-        return customers.map(customer =>{
+    // static createBulkCustomer(customers){
+    //     return customers.map(customer =>{
 
          
-            return Customer.createCustomer(
-            customer.id,
-            customer.name,
-            customer.gender,
-            ticket
+    //         return Customer.createCustomer(
+    //         customer.id,
+    //         customer.name,
+    //         customer.gender,
+    //         ticket
            
             
-            )
-        })
-    }
+    //         )
+    //     })
+    // }
 }
 class Ticket {
     #seatNumber

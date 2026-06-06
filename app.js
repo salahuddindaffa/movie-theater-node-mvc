@@ -15,7 +15,7 @@ const command = input[2]
 // Good luck and happy coding ...
 
 switch (command) {
-     case undefined:
+
      case "help": Controller.help()
         
         break;
@@ -49,6 +49,6 @@ switch (command) {
          case "ticketInfo": Controller.ticketInfo(input[3])
         
         break;
-    default:
+    default: Controller.help()
         break;
 }

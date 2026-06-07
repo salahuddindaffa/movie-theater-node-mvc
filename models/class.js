@@ -6,11 +6,11 @@
 
 
 class Theater{
-    constructor(id,name,movie){
+    constructor(id,name,movie,customer =[]){
         this.id = id;
         this.name = name;
         this.movie = movie;
-        this.customers = []
+        this.customers = customer
 
     }
 
@@ -34,31 +34,35 @@ class Customer{
         this.id = id,
         this.name = name,
         this.gender = gender,
-        this.ticket = ticket
+       
+
+           this.ticket = Ticket.createTicket(
+               ticket.theaterName,
+                ticket.type,
+                ticket.movie,
+                ticket.seatNumber
+            )
 
     }
+
     static createCustomer(id,name,gender,ticket){
         return new Customer(id,name,gender,ticket)
+        //
     }
-    static createBulkCustomer(customers){
-        return customers.map(customer =>{
+    // static createBulkCustomer(customers){
+    //     return customers.map(customer =>{
 
-            const ticket = Ticket.createTicket(
-                customer.ticket.theaterName,
-                customer.ticket.type,
-                customer.ticket.movie,
-                customer.ticket.seatNumber
-            )
-            return Customer.createCustomer(
-            customer.id,
-            customer.name,
-            customer.gender,
-            ticket
+         
+    //         return Customer.createCustomer(
+    //         customer.id,
+    //         customer.name,
+    //         customer.gender,
+    //         ticket
            
             
-            )
-        })
-    }
+    //         )
+    //     })
+    // }
 }
 class Ticket {
     #seatNumber
@@ -74,6 +78,15 @@ class Ticket {
     }
     set seatNumber(value){
         this.#seatNumber = value
+    }
+
+    toJSON(){
+        return{
+            theaterName: this.theaterName,
+            type: this.type,
+            movie: this.movie,
+            seatNumber: this.#seatNumber
+        }
     }
 
     static createTicket (theaterName,type,movie,seatNumber){

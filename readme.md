@@ -1,9 +1,20 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=24076521&assignment_repo_type=AssignmentRepo)
-# Movie Theater
+# Movie Theater (Node.js MVC)
 
-Challenge Movie Theater terdiri atas Part 1 & 2 (MVC Async)
+Aplikasi CLI pemesanan tiket bioskop dengan arsitektur MVC dan data JSON.
 
-Biasakan commit setiap release dan push pada jam 12 siang, jam 6 sore dan sebelum tidur.
+## Tech Stack
+- Node.js
+- MVC (model/controller/view)
+- JSON sebagai data store
 
-Challenge ini di nilai 💯.
-Untuk melihat deadline silahkan cek spreadsheet standup.
+## Cara Menjalankan
+```bash
+node app.js help
+```
+
+Perintah yang tersedia: `help`, `theaterList`, `customerList`, `checkSeat`, `buyTicket`, `ticketInfo`.
+
+Contoh:
+```bash
+node app.js theaterList
+```
